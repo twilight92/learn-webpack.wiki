@@ -1,4 +1,6 @@
 # Webpack Dev Server란?
+[공식 문서](https://webpack.kr/configuration/dev-server/)
+
 웹팩의 빌드 대상 파일이 변경 되었을 때<br>매번 웹팩 명령어를 실행하지 않아도 코드만 변경하고 저장하면<br>웹팩으로 빌드한 후 브라우저를 새로고침 해준다.
 <br><br>
 ## 특징
