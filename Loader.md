@@ -1,6 +1,6 @@
 # Loader란?
-로더(Loader)는 웹팩이 웹 애플리케이션을 해석할 때 자바스크립트 파일이 아닌 웹 자원(HTML, CSS, Images, 폰트 등)들을 변환할 수 있도록 도와주는 속성
-modules라는 이름을 사용한다.
+로더(Loader)는 웹팩이 웹 애플리케이션을 해석할 때<br>자바스크립트 파일이 아닌 웹 자원(HTML, CSS, Images, 폰트 등)들을 변환할 수 있도록 도와주는 속성
+<br><br>modules라는 이름을 사용한다.
 ```javascript
 // webpack.config.js
 module.exports = {
@@ -9,3 +9,35 @@ module.exports = {
   }
 }
 ```
+
+# Loader가 필요한 이유
+다음과 같은 코드가 있을 때
+```javascript
+// index.js
+import "./base.css";
+```
+```css
+/* base.css */
+p {
+  color: blue;
+}
+```
+<br><br>
+아래와 같이 module 없이 빌드하게 되면?
+```javascript
+// webpack.config.js
+var path = require("path");
+
+module.exports = {
+  mode: "none", // production, development, none
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  }
+};
+
+```
+<br><br> 다음과 같은 에러가 발생한다.
+에러 메세지의 내용은 파일을 해석하기 위한 적절한 로더를 추가해 달라는 것.
+![image](https://github.com/user-attachments/assets/8cbba4f8-5254-4685-a6f4-c63112062b52)
