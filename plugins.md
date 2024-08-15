@@ -78,4 +78,68 @@ dist 폴더에 main.css가 생성되었음을 알 수 있다.
 
 ![image](https://github.com/user-attachments/assets/b1657f96-c207-4c19-9ff8-97f6bf9c5be2)
 
+<br>
 
+
+## html-webpack-plugin 플러그인의 적용
+```javascript
+// webpack.config.js
+var path = require("path");
+var HtmlWebpackPlugin = require("html-webpack-plugin");
+
+module.exports = {
+  mode: "none",
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  devServer: {
+    port: 9000,
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      // index.html 템플릿을 기반으로 빌드 결과물을 추가해줌
+      template: "index.html",
+    }),
+  ],
+};
+```
+
+<br>
+빌드 전 index.html
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Webpack Dev Server</title>
+    <!-- HTML Webpack Plugin에 의해 웹팩 빌드 내용이 아래에 추가됨 -->
+  </head>
+  <body>
+  </body>
+</html>
+```
+
+<br>
+빌드 후 index.html<br>
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Webpack Dev Server</title>
+    <!-- HTML Webpack Plugin에 의해 웹팩 빌드 내용이 아래에 추가됨 -->
+    <script defer src="bundle.js"></script>
+</head>
+  <body>
+  </body>
+</html>
+```
+
+<br>
+bundle.js가 알아서 추가되었음을 확인할 수 있다.<br>
+실제 개발 환경에서는 여러 파일 추가가 필요할 수 있고<br>
+hash값이 붙어야 하기 때문에 유용한 플러그인이다.
