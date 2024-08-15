@@ -9,7 +9,7 @@ module.exports = {
   }
 }
 ```
-
+<br><br>
 # Loader가 필요한 이유
 다음과 같은 코드가 있을 때
 ```javascript
@@ -22,8 +22,9 @@ p {
   color: blue;
 }
 ```
-<br><br>
+<br>
 아래와 같이 module 없이 빌드하게 되면?
+
 ```javascript
 // webpack.config.js
 var path = require("path");
@@ -34,16 +35,17 @@ module.exports = {
   output: {
     filename: "bundle.js",
     path: path.resolve(__dirname, "dist"),
-  }
+  },
+  /* module: {} */
 };
 
 ```
-<br><br> 다음과 같은 에러가 발생한다.
+<br>다음과 같은 에러가 발생한다.
 에러 메세지의 내용은 파일을 해석하기 위한 적절한 로더를 추가해 달라는 것.<br>
 (일반적으로 js 파일 안에 css가 들어갈 수 없으니까)
 ![image](https://github.com/user-attachments/assets/8cbba4f8-5254-4685-a6f4-c63112062b52)
-
-#CSS Loader 적용하기
+<br><br>
+# CSS Loader 적용하기
 ## css-loader 적용
 ```javascript
 // webpack.config.js
@@ -67,7 +69,10 @@ module.exports = {
 };
 ```
 <br>
-결과) 에러는 나지 않았다. css 해석이 가능했다.
+
+
+### 적용 결과
+에러는 나지 않았다. css 해석이 가능했다.
 
 ![image](https://github.com/user-attachments/assets/608bf7c3-341f-42a0-9b22-520e807493f3)
 
