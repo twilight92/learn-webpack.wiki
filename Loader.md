@@ -42,3 +42,37 @@ module.exports = {
 에러 메세지의 내용은 파일을 해석하기 위한 적절한 로더를 추가해 달라는 것.<br>
 (일반적으로 js 파일 안에 css가 들어갈 수 없으니까)
 ![image](https://github.com/user-attachments/assets/8cbba4f8-5254-4685-a6f4-c63112062b52)
+
+#CSS Loader 적용하기
+## css-loader 적용
+```javascript
+// webpack.config.js
+var path = require("path");
+
+module.exports = {
+  mode: "none", // production, development, none
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: ["css-loader"],
+      },
+    ],
+  },
+};
+```
+<br>
+결과) 에러는 나지 않았다. css 해석이 가능했다.
+
+![image](https://github.com/user-attachments/assets/608bf7c3-341f-42a0-9b22-520e807493f3)
+
+하지만 브라우저에서 css가 적용되지 않았다.
+
+![image](https://github.com/user-attachments/assets/41a479ca-7480-456a-87fc-586c5e643e4d)
+<br><br>
+
