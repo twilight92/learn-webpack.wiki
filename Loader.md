@@ -39,6 +39,6 @@ module.exports = {
 
 ```
 <br><br> 다음과 같은 에러가 발생한다.
-에러 메세지의 내용은 파일을 해석하기 위한 적절한 로더를 추가해 달라는 것.
+에러 메세지의 내용은 파일을 해석하기 위한 적절한 로더를 추가해 달라는 것.<br>
 (일반적으로 js 파일 안에 css가 들어갈 수 없으니까)
 ![image](https://github.com/user-attachments/assets/8cbba4f8-5254-4685-a6f4-c63112062b52)
