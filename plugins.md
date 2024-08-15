@@ -1,4 +1,12 @@
-# MiniCssExtractPlugin 플러그인의 적용
+# Plugin이란?
+플러그인(Plugin)은 웹팩의 기본적인 동작에 추가적인 기능을 제공하는 속성<br>
+로더는 파일을 해석하고 변환하는 과정에 관여하는 반면<br>
+플러그인은 해당 결과물의 형태를 바꾸는 역할을 한다.
+
+<br>
+
+## MiniCssExtractPlugin 플러그인의 적용
+
 MiniCssExtractPlugin 플러그인을 적용하면 별도의 파일로 css를 분리할 수 있다.
 
 ```javascript
