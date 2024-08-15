@@ -2,6 +2,8 @@
 플러그인(Plugin)은 웹팩의 기본적인 동작에 추가적인 기능을 제공하는 속성<br>
 로더는 파일을 해석하고 변환하는 과정에 관여하는 반면<br>
 플러그인은 해당 결과물의 형태를 바꾸는 역할을 한다.
+
+## 선언 
 ```javascript
 // webpack.config.js
 module.exports = {
@@ -10,10 +12,28 @@ module.exports = {
 ```
 <br>
 
+## 적용 예시
+플러그인의 배열에는 생성자 함수로 생성한 객체 인스턴스만 추가될 수 있다.
+```javascript
+
+// webpack.config.js
+var webpack = require('webpack');
+var HtmlWebpackPlugin = require('html-webpack-plugin');
+
+module.exports = {
+  plugins: [
+    new HtmlWebpackPlugin(),
+    new webpack.ProgressPlugin()
+  ]
+}
+```
+
+<br>
+
 
 ## MiniCssExtractPlugin 플러그인의 적용
 
-MiniCssExtractPlugin 플러그인을 적용하면 별도의 파일로 css를 분리할 수 있다.
+MiniCssExtractPlugin 플러그인을 적용하면 별도의 파일로 css를 분리할 수 있다.<br>
 
 ```javascript
 // webpack.config.js
