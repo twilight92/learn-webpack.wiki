@@ -33,5 +33,13 @@ dist 폴더에 main.css가 생성되었음을 알 수 있다.
 <br>
 이 분리된 파일을 html에 연결시켜주는 작업이 필요하다.
 
-![image](https://github.com/user-attachments/assets/f4f4c6ec-1d5a-4413-ae1b-a35d9dcbbaf8)
+![image](https://github.com/user-attachments/assets/f4f4c6ec-1d5a-4413-ae1b-a35d9dcbbaf8)<br>
+
+<br>
+정상 적용된 화면과 개발자 도구
+
+![image](https://github.com/user-attachments/assets/47463c3a-095a-4dad-8051-a2a2987521e8)<br>
+
+![image](https://github.com/user-attachments/assets/b1657f96-c207-4c19-9ff8-97f6bf9c5be2)
+
 
