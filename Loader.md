@@ -80,7 +80,7 @@ module.exports = {
 
 ![image](https://github.com/user-attachments/assets/41a479ca-7480-456a-87fc-586c5e643e4d)
 <br><br>
-# style-loader의 적용
+## style-loader의 적용
 눈여겨 볼 것은 css-loader와 style-loader의 순서이다.
 ```javascript
 // webpack.config.js
@@ -137,3 +137,41 @@ module.exports = {
 
 ![image](https://github.com/user-attachments/assets/4460d219-5ca3-432b-8e9f-9e4737e04eb0)
 
+<br>
+코드를 보면 head 안에 인라인 스타일이 들어간 것을 확인할 수 있다.
+
+![image](https://github.com/user-attachments/assets/f9a75e6e-b7f8-44df-b61b-926e6631c890)
+
+<br>
+css-loader는 css가 웹팩 안으로 들어갈 수 있게,<br>
+style-loader는 웹팩 안에 들어간 스타일 코드를 head 안에 인라인 스타일로 넣어주는 역할임을 알 수 있다.<br><br>
+로더는 오른쪽에서 왼쪽 순서로 적용이 되며<br>
+순서도 연관이 있다는 것을 유의하자.
+
+<br><br>
+
+### 응용
+만일 프로젝트에서 sass를 사용한다면<br>
+sass를 css로 바꾸는 sass-loader를 가장 마지막에 적용해야한다.
+
+```javascript
+// webpack.config.js
+var path = require("path");
+
+module.exports = {
+  mode: "none", // production, development, none
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.scss$/,
+        use: ["style-loader", "css-loader", "sass-loader"],
+      },
+    ],
+  },
+};
+```
