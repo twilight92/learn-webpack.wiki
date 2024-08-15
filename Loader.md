@@ -72,7 +72,7 @@ module.exports = {
 
 
 ### 적용 결과
-에러는 나지 않았다. css 해석이 가능했다.
+빌드 에러는 나지 않았다. css 해석이 가능했다.
 
 ![image](https://github.com/user-attachments/assets/608bf7c3-341f-42a0-9b22-520e807493f3)
 
@@ -80,4 +80,60 @@ module.exports = {
 
 ![image](https://github.com/user-attachments/assets/41a479ca-7480-456a-87fc-586c5e643e4d)
 <br><br>
+# style-loader의 적용
+눈여겨 볼 것은 css-loader와 style-loader의 순서이다.
+```javascript
+// webpack.config.js
+var path = require("path");
+
+module.exports = {
+  mode: "none", // production, development, none
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: ["css-loader", "style-loader"],
+      },
+    ],
+  },
+};
+```
+<br>
+css-loader를 먼저 적용할 경우 다음과 같은 에러가 발생한다.
+
+![image](https://github.com/user-attachments/assets/81e7cd28-58bd-4219-a10e-e53694380174)
+<br><br>
+
+css-loader를 나중에 적용할 경우 에러가 발생하지 않는다.
+```javascript
+// webpack.config.js
+var path = require("path");
+
+module.exports = {
+  mode: "none", // production, development, none
+  entry: "./index.js",
+  output: {
+    filename: "bundle.js",
+    path: path.resolve(__dirname, "dist"),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: ["style-loader", "css-loader"],
+      },
+    ],
+  },
+};
+
+```
+<br>
+화면도 의도한대로 스타일이 적용되었다.
+
+![image](https://github.com/user-attachments/assets/4460d219-5ca3-432b-8e9f-9e4737e04eb0)
 
