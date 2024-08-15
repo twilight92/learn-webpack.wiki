@@ -150,7 +150,7 @@ style-loader는 웹팩 안에 들어간 스타일 코드를 head 안에 인라�
 
 <br><br>
 
-### 응용
+## 응용
 만일 프로젝트에서 sass를 사용한다면<br>
 sass를 css로 바꾸는 sass-loader를 가장 마지막에 적용해야한다.
 
