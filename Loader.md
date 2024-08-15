@@ -1,6 +1,6 @@
 # Loader란?
 
-[공식 문서](https://joshua1988.github.io/webpack-guide/concepts/loader.html#loader)
+[공식 문서](https://webpack.kr/loaders/)
 
 로더(Loader)는 웹팩이 웹 애플리케이션을 해석할 때<br>자바스크립트 파일이 아닌 웹 자원(HTML, CSS, Images, 폰트 등)들을 변환할 수 있도록 도와주는 속성
 <br><br>module이라는 이름을 사용한다.
